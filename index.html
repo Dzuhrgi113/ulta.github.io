@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HBD Ayuk Nozol</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            overflow: hidden; /* Penting untuk video background */
+            position: relative; /* Untuk stacking context */
+        }
+
+        /* Styling untuk video background */
+        #video-background {
+            position: fixed;
+            right: 0;
+            bottom: 0;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            z-index: -1; /* Menempatkan video di belakang konten */
+            background-size: cover;
+            overflow: hidden;
+        }
+
+        /* Overlay gelap agar teks tetap terbaca */
+        #video-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6); /* Warna gelap transparan */
+            z-index: -1; /* Di atas video, di bawah konten utama */
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+        .photo-grid img {
+            width: 100%;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+<body class="flex justify-center min-h-screen items-center p-4">
+
+    <video autoplay muted loop id="video-background">
+        <source src="img\Video WhatsApp 2025-12-18 pukul 12.10.20_be65683f.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+    <div id="video-overlay"></div>
+
+    <div id="kartu" class="glass-card p-8 rounded-3xl text-center shadow-2xl animate__animated animate__fadeIn m-4 w-full max-w-md relative">
+        
+        <div id="konten-awal">
+            <div class="mb-6 flex justify-center">
+                <div class="w-28 h-28 rounded-full border-4 border-blue-400 shadow-lg overflow-hidden animate__animated animate__pulse animate__infinite">
+                    <img src="img/foto1.jpg" alt="Profile" class="w-full h-full object-cover">
+                </div>
+            </div>
+            <h1 class="text-white text-lg font-medium opacity-80">from me for you,</h1>
+            <h1 class="text-4xl text-white font-black mb-4 tracking-tight">Nazyil Isyati</h1>
+            <button
+                class="py-3 px-10 bg-blue-500 hover:bg-blue-600 text-white font-bold rounded-xl shadow-lg transition-all transform hover:scale-110 active:scale-95 animate__animated animate__bounceIn"
+                onclick="ubahKartu()"
+            >
+                Pecet di siko! ✨
+            </button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tsparticles/confetti@3.0.3/tsparticles.confetti.bundle.min.js"></script>
+    <script>
+        function ubahKartu() {
+            const kartu = document.getElementById("kartu");
+            
+            // Efek Confetti saat klik
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.6 }
+            });
+
+            // Ganti isi kartu dengan Grid Foto dan Ucapan
+                kartu.innerHTML = `
+                <div class="animate__animated animate__zoomIn">
+                    <div class="photo-grid">
+                        <img src="img/nazyil.jpg" alt="foto1" class="animate__animated animate__fadeIn animate__delay-1s">
+                        <img src="img/nozol.jpg" alt="foto2" class="animate__animated animate__fadeIn animate__delay-1s">
+                        <img src="img/foto.jpg" alt="foto3" class="animate__animated animate__fadeIn animate__delay-2s">
+                        
+                        <img src="img/foto4.jpg" alt="foto4" class="animate__animated animate__fadeIn animate__delay-2s">
+                        <img src="img/foto5.jpg" alt="foto5" class="animate__animated animate__fadeIn animate__delay-3s">
+                        
+                        <img src="img/foto7.jpg" alt="foto6" class="animate__animated animate__fadeIn animate__delay-3s">
+                    </div>
+
+                    <div class="text-left bg-black/40 p-5 rounded-2xl border border-white/20 shadow-inner">
+                        <h1 class="font-bold text-white text-xl leading-relaxed mb-2">
+                          Selamat ulang tahun,ayuk 🎉
+                        </h1>
+                        <p class="text-gray-100 text-sm leading-relaxed">
+                          Semoga tahun ini makin banyak kebahagiaan, rezeki lancar, dan segala impian jadi kenyataan,semoga sukses dunia akhirat,dan semoga makin tinggi 🎂
+                        </p>
+                        <p class="mt-4 text-xs font-bold text-blue-300 tracking-widest uppercase text-center">- Dari :Rahman Dzuhrgi -</p>
+                    </div>
+                    <button
+                      class="mt-6 py-2 px-6 bg-white/10 hover:bg-white/30 text-white rounded-lg transition-all text-xs border border-white/20"
+                      onclick="refresh()"
+                    >
+                      Tutup
+                    </button>
+                </div>
+            `;        }
+
+        function refresh() {
+            location.reload();
+        }
+    </script>
+</body>
+</html>
